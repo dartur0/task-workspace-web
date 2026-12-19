@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from '../lib/api'
 import type { Workspace } from '../lib/types'
@@ -127,7 +128,14 @@ export default function WorkspacesPage() {
               className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
             >
               <div>
-                <h3 className="text-lg font-semibold">{workspace.title}</h3>
+                <h3 className="text-lg font-semibold">
+                  <Link
+                    to={`/workspaces/${workspace.id}`}
+                    className="hover:text-indigo-600 hover:underline"
+                  >
+                    {workspace.title}
+                  </Link>
+                </h3>
                 {workspace.description && (
                   <p className="mt-1 text-sm text-slate-600">{workspace.description}</p>
                 )}

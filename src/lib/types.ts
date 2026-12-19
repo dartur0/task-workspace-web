@@ -50,3 +50,16 @@ export interface WorkspacePayload {
   title: string
   description?: string | null
 }
+
+export interface BoardPayload {
+  title: string
+  workspace_id: number
+}
+
+export interface TaskPayload {
+  title: string
+  description?: string | null
+  status?: string
+  priority?: string
+  board_id: number
+}

@@ -4,13 +4,16 @@ React + TypeScript + Vite frontend for the [Task Workspace API](https://github.c
 
 ## Stack
 
-React 19, TypeScript, Vite, React Router, TanStack Query, Tailwind CSS
+React 19, TypeScript, Vite, React Router, TanStack Query, dnd-kit, Tailwind CSS
 
 ## Features
 
 - Sign up / log in (JWT, token kept in `localStorage`)
 - Protected routes, automatic logout on `401`
 - Workspaces: list, create, delete
+- Boards and tasks: create boards, add tasks with priority
+- Kanban columns (To do / In progress / Done) with drag-and-drop (dnd-kit) and a status select as a keyboard/touch fallback
+- Optimistic updates with rollback when the server rejects a change
 
 ## Run locally
 

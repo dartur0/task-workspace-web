@@ -1,5 +1,9 @@
 import type {
+  Board,
+  BoardPayload,
   RegisterPayload,
+  Task,
+  TaskPayload,
   TokenResponse,
   User,
   Workspace,
@@ -159,5 +163,21 @@ export const api = {
 
   deleteWorkspace(id: number) {
     return request<void>(`/workspaces/${id}`, { method: 'DELETE' })
+  },
+
+  createBoard(payload: BoardPayload) {
+    return request<Board>('/boards/', jsonBody(payload))
+  },
+
+  createTask(payload: TaskPayload) {
+    return request<Task>('/tasks/', jsonBody(payload))
+  },
+
+  // Бэкенд принимает new_status как query-параметр, а не JSON
+  updateTaskStatus(taskId: number, status: string) {
+    return request<Task>(
+      `/tasks/${taskId}/status?new_status=${encodeURIComponent(status)}`,
+      { method: 'PATCH' },
+    )
   },
 }
