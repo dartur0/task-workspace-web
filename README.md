@@ -1,32 +1,31 @@
-# React + TypeScript + Vite
+# Task Workspace Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + TypeScript + Vite frontend for the [Task Workspace API](https://github.com/dartur0/task-workspace-api) (FastAPI + PostgreSQL).
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+React 19, TypeScript, Vite, React Router, TanStack Query, Tailwind CSS
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Sign up / log in (JWT, token kept in `localStorage`)
+- Protected routes, automatic logout on `401`
+- Workspaces: list, create, delete
 
-## Expanding the Oxlint configuration
+## Run locally
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+cp .env.example .env.local   # set VITE_API_URL
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+The API must allow the frontend origin via `ALLOWED_ORIGINS` (CORS), e.g. `http://localhost:5173`.
+
+## Environment variables
+
+| Variable | Description |
+| --- | --- |
+| `VITE_API_URL` | Base URL of the backend, e.g. `http://localhost:8000` |
+
+> The demo API runs on a free hosting plan: the first request after a period of inactivity can take about a minute.
